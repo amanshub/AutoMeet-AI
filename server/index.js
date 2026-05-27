@@ -9,8 +9,9 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 5000;
 const mongoUri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/automeetai";
+const allowedOrigin = process.env.CLIENT_URL || "*";
 
-app.use(cors());
+app.use(cors({ origin: allowedOrigin }));
 app.use(express.json());
 
 app.get("/", (_req, res) => {

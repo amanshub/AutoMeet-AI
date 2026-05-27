@@ -4,7 +4,7 @@ import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { Bot, CalendarCheck, CheckCircle2, ClipboardList, Clock3, MessageCircle, Phone, ShieldCheck, SmilePlus, TrendingUp, UserRoundCheck } from "lucide-react";
 import "./index.css";
 
-const API_BASE = "/api";
+const API_BASE = import.meta.env.VITE_API_URL || "/api";
 const statusOptions = ["NEW", "CONTACTED", "BOOKED"];
 const whatsappText = encodeURIComponent("Hi, I want to book a dental appointment.");
 
